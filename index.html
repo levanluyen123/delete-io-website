@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào mừng đến với DeleteTool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="matrix-bg.css">
+</head>
+<body>
+    <div class="container">
+        <div class="verification-form">
+            <h1>Chào mừng đến với DeleteTool</h1>
+            <form id="verificationForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="accountName">TÊN TÀI KHOẢN</label>
+                    <input type="text" id="accountName" name="accountName" required maxlength="10" autocomplete="off" placeholder="Tên tài khoản">
+                </div>
+                <div class="form-group">
+                    <label for="password">MẬT KHẨU</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" required minlength="8" autocomplete="off" placeholder="Mật khẩu">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="verify-button">Đăng nhập</button>
+                <div style="text-align:center;margin-top:18px;font-size:13px;color:#aaa">
+                    Hoặc chỉ xác minh nhanh bằng tên tài khoản:
+                    <a href="verify.html" style="color:#4ade80;text-decoration:none;margin-left:4px">Tới trang xác minh</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="matrix-bg.js"></script>
+</body>
+</html>

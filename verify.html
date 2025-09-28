@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác Minh Tài Khoản</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="matrix-bg.css">
+</head>
+<body>
+    <div class="container">
+        <div class="verification-form">
+            <h1>Xác Minh Tài Khoản</h1>
+            <form id="verifyOnlyForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="accountName">TÊN TÀI KHOẢN</label>
+                    <input type="text" id="accountName" name="accountName" required maxlength="10" autocomplete="off" placeholder="Tên tài khoản">
+                </div>
+                <button type="submit" class="verify-button">Xác minh</button>
+            </form>
+        </div>
+    </div>
+    <script src="verify.js"></script>
+    <script src="matrix-bg.js"></script>
+</body>
+</html>
