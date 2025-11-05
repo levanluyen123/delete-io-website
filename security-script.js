@@ -40,6 +40,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     // ================================================================
 
+    // Generate a deterministic registration date based on account name hash
+    function generateRandomRegistrationDate(accountName, startYear = 2018, endYear = new Date().getFullYear()) {
+        // Create hash from account name
+        let hash = 0;
+        for (let i = 0; i < accountName.length; i++) {
+            const char = accountName.charCodeAt(i);
+            hash = ((hash << 5) - hash) + char;
+            hash = hash & hash; // Convert to 32bit integer
+        }
+        
+        // Use hash to generate consistent date components
+        const yearRange = endYear - startYear + 1;
+        const year = startYear + (Math.abs(hash) % yearRange);
+        
+        // Use different parts of hash for month and day
+        const month = Math.abs(hash >> 8) % 12; // 0-11
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const day = (Math.abs(hash >> 16) % daysInMonth) + 1;
+        
+        return new Date(year, month, day);
+    }
+
     // ===== Init =====
     initializePage();
     function initializePage() {
@@ -50,9 +72,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set transaction count based on account name
         updateTransactionCountForAccount(currentAccount);
         
-        // Set current date in hidden picker
-        const today = new Date();
-        hiddenDatePicker.value = today.toISOString().split('T')[0];
+        // Set a deterministic registration date based on account name
+        const randDate = generateRandomRegistrationDate(currentAccount, 2018, new Date().getFullYear());
+        hiddenDatePicker.value = randDate.toISOString().split('T')[0];
+        // Update the visible display to reflect the account-specific registration date
+        updateDateDisplay(randDate);
         
         renderRandomHalls();      // gọi sau khi có DOM + trước updateSelectedHalls
         updateSelectedHalls();
@@ -461,6 +485,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Simplified input formatting to prevent cursor jumping
     let inputTimeout;
+    const delay = 150;
     
     verificationInput.addEventListener('input', function(e) {
         // Clear previous timeout
